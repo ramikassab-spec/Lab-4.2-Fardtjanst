@@ -89,3 +89,49 @@ button:focus-visible {
     background-color: #16324f;
     color: white;
 }
+
+.card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+}
+
+.card p {
+    margin: 0;
+}
+
+/* Visuell återkoppling vid hovring */
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.help-box {
+    background-color: #e8f1f8;
+    color: #16324f;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    margin-top: 2rem;
+}
+.help-box a {
+    color: #16324f;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+footer {
+    background-color: #16324f;
+    color: white;
+    padding: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+.footer-container a {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Anpassning för mindre skärmar */
+@media (max-width: 600px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
