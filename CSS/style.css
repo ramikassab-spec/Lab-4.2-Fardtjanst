@@ -62,3 +62,30 @@ button:focus-visible {
     outline: 3px solid #e6a700;
     outline-offset: 4px;
 }
+
+.main-container {
+    max-width: 65rem;
+    margin: auto;
+    padding: 2rem;
+}
+
+/* Layout för startsidans navigeringskort */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Gemensam design för navigeringskorten */
+.card {
+    background-color: #e8f1f8;
+    color: #16324f;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+.primary-card {
+    background-color: #16324f;
+    color: white;
+}
