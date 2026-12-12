@@ -1,0 +1,64 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #f8fafc;
+    color: #1f2937;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #16324f;
+    color: white;
+}
+
+.header-container {
+    max-width: 75rem;
+    margin: auto;
+    padding: 1rem;
+}
+
+.logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+}
+
+/* Placerar de två sista navigeringslänkarna till höger */
+nav li:nth-child(4) {
+    margin-left: auto;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Markerar aktiv sida och länkar vid hovring */
+nav a:hover,
+nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+/* Tydlig fokusmarkering vid tangentbordsnavigering */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #e6a700;
+    outline-offset: 4px;
+}
