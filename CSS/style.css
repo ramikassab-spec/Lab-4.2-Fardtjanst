@@ -30,6 +30,14 @@ header {
     font-size: 1.5rem;
     font-weight: 700;
     text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
 nav ul {
@@ -89,6 +97,8 @@ button:focus-visible {
     border-radius: 0.5rem;
     text-decoration: none;
 }
+
+
 
 .primary-card {
     background-color: #16324f;
@@ -155,4 +165,19 @@ footer {
     .card-grid {
         grid-template-columns: 1fr;
     }
+
+    nav ul {
+        gap: 1rem;
+    }
+
+    nav li:nth-child(4) {
+         margin-left: 0;
+    }
+
+    .main-container {
+        padding: 1rem;
+    }
+   
+
+    
 }
