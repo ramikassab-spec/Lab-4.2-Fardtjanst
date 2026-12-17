@@ -9,6 +9,9 @@ body {
     color: #1f2937;
     font-size: 1rem;
     line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 header {
@@ -64,9 +67,11 @@ button:focus-visible {
 }
 
 .main-container {
+    width: 100%;
     max-width: 65rem;
     margin: auto;
     padding: 2rem;
+    flex-grow: 1;
 }
 
 /* Layout för startsidans navigeringskort */
@@ -127,6 +132,22 @@ footer {
 .footer-container a {
     color: white;
     text-decoration: underline;
+}
+
+/* Layout för sidfotens innehåll */
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Ikoner för navigeringskorten */
+.card-icon {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.5rem;
 }
 
 /* Anpassning för mindre skärmar */
