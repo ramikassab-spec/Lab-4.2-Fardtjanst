@@ -69,9 +69,15 @@ nav a[aria-current="page"] {
 
 /* Tydlig fokusmarkering vid tangentbordsnavigering */
 a:focus-visible,
-button:focus-visible {
-    outline: 3px solid #e6a700;
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #16324f;
     outline-offset: 4px;
+}
+
+header a:focus-visible,
+footer a:focus-visible {
+    outline-color: #e6a700;
 }
 
 .main-container {
@@ -158,6 +164,67 @@ footer {
     width: 2rem;
     height: 2rem;
     margin-bottom: 0.5rem;
+}
+
+/* Stegindikator för bokningsprocessen */
+.booking-steps ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.booking-steps li {
+    background-color: #e8f1f8;
+    color: #16324f;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+/* Markerar det aktiva bokningssteget */
+.booking-steps li[aria-current="step"] {
+    background-color: #16324f;
+    color: white;
+    font-weight: 600;
+}
+
+.booking-section {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    border: 1px solid #d1d5db;
+
+}
+
+.booking-section label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.booking-section input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #6b7280;
+    border-radius: 0.5rem;
+    font: inherit;
+    margin-bottom: 1.5rem;
+}
+
+.primary-button {
+    background-color: #16324f;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background-color: #254b70;
 }
 
 /* Anpassning för mindre skärmar */

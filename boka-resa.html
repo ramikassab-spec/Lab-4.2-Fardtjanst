@@ -3,11 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Färdtjänst Helsingborg</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Boka resa - Färdtjänst Helsingborg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
 <body>
+    <header>
+        <div class="header-container">
+            <a class="logo" href="index.html">
+                <svg class="logo-icon" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="2" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="17" rx="3"/>
+                    <path d="M4 13h16 M8 20v2 M16 20v2"/>
+                    <circle cx="8" cy="16.5" r="0.5"/>
+                    <circle cx="16" cy="16.5" r="0.5"/>
+                </svg>
+                Färdtjänst Helsingborg
+                </a>
+
+            <nav aria aria-label="Huvudnavigation">
+                <ul>
+                    <li><a href="index.html" >Start</a></li>
+                    <li> <a href="boka-resa.html" aria-current="page">boka resa</a></li>
+                    <li><a href="mina-resor.html">Mina resor</a></li>
+                    <li><a href="information.html">Om färdtjänsten</a></li>
+                    <li><a href="information.html#hjalp">Hjälp</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main-container">
+        <h1>Boka resa</h1>
+
+        <nav class="booking-steps" aria-label="Bokningssteg">
+            <ol>
+                <li aria-current="step">Reseväg</li>
+                <li>Datum och tid</li>
+                <li>Resebehov</li>
+                <li>Granska</li>
+            </ol>
+
+        </nav>
+        <form id="booking-form">
+            <section class="booking-section">
+                <h2>Reseväg</h2>
+                <label for="from">Från adress</label>
+                <input type="text" id="from" name="from" required>
+
+                <label for="to">Till adress</label>
+                <input type="text" id="to" name="to" required>
+
+                <button type="button" class="primary-button">Nästa</button>
+            </section>    
+        </form>
+        
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Färdtjänst Helsingborg</p>
+            <a href="information.html#hjalp">Kontakt och hjälp</a>
+            <a href="tillganglighet.html">Tillgänglighetsredogörelse</a>
+        </div>
+    </footer>
+
     
 </body>
 </html>
