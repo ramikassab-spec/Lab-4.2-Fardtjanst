@@ -47,8 +47,10 @@ function showStep() {
 // Går vidare till nästa bokningssteg
 nextButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        currentStep++;
-        showStep();
+        if (validateStep()){
+            currentStep++;
+            showStep();
+        }
     });
 });
 
@@ -59,3 +61,17 @@ previousButtons.forEach((button) => {
         showStep();
     });
 });
+
+// Kontrollerar formulärfälten i aktuellt bokningssteg
+function validateStep() {
+    const fields = bookingSections[currentStep]
+        .querySelectorAll("input, select");
+
+    for (const field of fields) {
+        if (!field.reportValidity()) {
+            return false;
+        }
+    }
+
+    return true;
+}
