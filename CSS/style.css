@@ -287,6 +287,15 @@ footer {
     padding: 0 0.5rem;
 }
 
+/* Sammanställning av bokningsuppgifter */
+#booking-summary {
+    background-color: #e8f1f8;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    white-space: pre-line;
+}
+
 /* Anpassning för mindre skärmar */
 @media (max-width: 600px) {
     .card-grid {
