@@ -1,0 +1,61 @@
+"use strict";
+
+// Hämtar bokningsformuläret
+const bookingForm = document.getElementById("booking-form");
+
+const bookingSummary = document.getElementById("booking-summary");
+
+const bookingConfirmation = document.getElementById("booking-confirmation");
+
+
+// Hämtar alla bokningssteg inuti formuläret
+const bookingSections = document.querySelectorAll("#booking-form .booking-section");
+
+
+const stepIndicators = document.querySelectorAll(".booking-steps li");
+
+// Hämtar formulärets Tillbaka-knappar
+const previousButtons = document.querySelectorAll(
+    "#booking-form .secondary-button"
+);
+
+// Hämtar formulärets Nästa-knappar
+const nextButtons = document.querySelectorAll(
+    '#booking-form .primary-button[type="button"]'
+);
+
+// Håller reda på aktuellt bokningssteg
+let currentStep = 0;
+
+
+// Visar aktuellt bokningssteg och döljer övriga
+function showStep() {
+    bookingSections.forEach((section, index) => {
+        section.hidden = index !== currentStep;
+    });
+
+    // Uppdaterar stegindikatorn
+    stepIndicators.forEach((step, index) => {
+        if (index === currentStep) {
+            step.setAttribute("aria-current", "step");
+        } else {
+            step.removeAttribute("aria-current");
+        }
+    });
+}
+
+// Går vidare till nästa bokningssteg
+nextButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        currentStep++;
+        showStep();
+    });
+});
+
+//Går tillbaka ett steg
+previousButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        currentStep--;
+        showStep();
+    });
+});
