@@ -24,6 +24,11 @@ const nextButtons = document.querySelectorAll(
     '#booking-form .primary-button[type="button"]'
 );
 
+// Hämtar inställningar för återkommande resor
+const recurringCheckbox = document.getElementById("recurring");
+const recurringSettings = document.getElementById("recurring-settings");
+const endDate = document.getElementById("end-date");
+
 // Håller reda på aktuellt bokningssteg
 let currentStep = 0;
 
@@ -74,4 +79,12 @@ function validateStep() {
     }
 
     return true;
+}
+
+// Visar eller döljer inställningar för återkommande resor
+if (recurringCheckbox) {
+    recurringCheckbox.addEventListener("change", () => {
+        recurringSettings.hidden = !recurringCheckbox.checked;
+        endDate.required = recurringCheckbox.checked;
+    });
 }
