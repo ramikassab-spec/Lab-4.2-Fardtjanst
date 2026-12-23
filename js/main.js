@@ -31,6 +31,8 @@ const endDate = document.getElementById("end-date");
 const travelDate = document.getElementById("date");
 const travelTime = document.getElementById("time");
 
+const bookingsList = document.getElementById("bookings-list");
+
 // Förhindrar val av tidigare resedatum
 if (travelDate) {
   const today = new Date();
@@ -187,3 +189,4 @@ if (bookingForm) {
     //Dölja stegindikatorn
     document.querySelector(".booking-steps").hidden = true;
   });
+}

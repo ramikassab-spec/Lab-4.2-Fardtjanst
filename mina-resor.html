@@ -3,11 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Färdtjänst Helsingborg</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Mina resor - Färdtjänst Helsingborg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
 <body>
+    <header>
+        <div class="header-container">
+            <a class="logo" href="index.html">
+                <svg class="logo-icon" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="2" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="17" rx="3"/>
+                    <path d="M4 13h16 M8 20v2 M16 20v2"/>
+                    <circle cx="8" cy="16.5" r="0.5"/>
+                    <circle cx="16" cy="16.5" r="0.5"/>
+                </svg>
+                Färdtjänst Helsingborg
+                </a>
+
+            <nav aria aria-label="Huvudnavigation">
+                <ul>
+                    <li><a href="index.html">Start</a></li>
+                    <li> <a href="boka-resa.html">boka resa</a></li>
+                    <li><a href="mina-resor.html" aria-current="page" >Mina resor</a></li>
+                    <li><a href="information.html">Om färdtjänsten</a></li>
+                    <li><a href="information.html#hjalp">Hjälp</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main-container">
+        <h2>Mina resor</h2>
+        <p>Här kan du se, ändra och avboka dina resor</p>
+        <section>
+            <h2>KOmmande resor</h2>
+            <div id="bookings-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Färdtjänst Helsingborg</p>
+            <a href="information.html#hjalp">Kontakt och hjälp</a>
+            <a href="tillganglighet.html">Tillgänglighetsredogörelse</a>
+        </div>
+    </footer>
+
     
 </body>
 </html>
