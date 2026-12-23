@@ -31,6 +31,7 @@ const endDate = document.getElementById("end-date");
 const travelDate = document.getElementById("date");
 const travelTime = document.getElementById("time");
 
+//Hämtar behållaren där användarens bokningar ska visas
 const bookingsList = document.getElementById("bookings-list");
 
 // Förhindrar val av tidigare resedatum
@@ -189,4 +190,17 @@ if (bookingForm) {
     //Dölja stegindikatorn
     document.querySelector(".booking-steps").hidden = true;
   });
+}
+// Hämtar och visar användarens bokningar
+if (bookingsList) {
+  const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+  if (bookings.length === 0) {
+    bookingsList.textContent = "Du har inga bokningar.";
+  } else {
+    bookings.forEach((booking) => {
+      const bookingCard = document.createElement("article")
+      bookingCard.className = "booking-card"
+    });
+  }
 }
