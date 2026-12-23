@@ -118,7 +118,8 @@ function showSummary() {
   const walker = document.getElementById("walker").checked;
   const frequency = document.getElementById("frequency").value;
   const lastDate = endDate.value;
-  const frequencyText = frequency === "weekly" ? "Varje vecka" : "Varannan vecka";
+  const frequencyText =
+    frequency === "weekly" ? "Varje vecka" : "Varannan vecka";
 
   // Visar bokningsuppgifterna som text
   bookingSummary.textContent = `
@@ -131,12 +132,12 @@ function showSummary() {
     Rollator: ${walker ? "Ja" : "Nej"}
 `;
 
-if (recurring){
-  bookingSummary.textContent +=`
+  if (recurring) {
+    bookingSummary.textContent += `
   Intervall: ${frequencyText}
   Slutdatum: ${lastDate}
   `;
-}
+  }
 }
 
 // Förhindrar bokning av passerade klockslag
@@ -149,4 +150,41 @@ function updateTimeLimit() {
   } else {
     travelTime.removeAttribute("min");
   }
+}
+
+// Hanterar bekräftelse av bokningen
+if (bookingForm) {
+  bookingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    // Samlar bokningsuppgifterna i ett objekt
+    const booking = {
+      from: document.getElementById("from").value,
+      to: document.getElementById("to").value,
+      date: travelDate.value,
+      time: travelTime.value,
+      recurring: recurringCheckbox.checked,
+      wheelchair: document.getElementById("wheelchair").checked,
+      walker: document.getElementById("walker").checked,
+      frequency: recurringCheckbox.checked
+        ? document.getElementById("frequency").value
+        : null,
+      lastDate: recurringCheckbox.checked ? endDate.value : null,
+    };
+    // Hämtar tidigare bokningar från localStorage
+    const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    // Lägger till den nya bokningen i arrayen
+    bookings.push(booking);
+
+    // Sparar samtliga bokningar i localStorage
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    // Döljer formuläret och visar bokningsbekräftelsen
+    bookingForm.hidden = true;
+    bookingConfirmation.hidden = false;
+
+    //Dölja stegindikatorn
+    document.querySelector(".booking-steps").hidden = true;
+  });
 }
