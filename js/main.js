@@ -187,4 +187,3 @@ if (bookingForm) {
     //Dölja stegindikatorn
     document.querySelector(".booking-steps").hidden = true;
   });
-}
