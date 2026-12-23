@@ -116,6 +116,9 @@ function showSummary() {
   const recurring = recurringCheckbox.checked;
   const wheelchair = document.getElementById("wheelchair").checked;
   const walker = document.getElementById("walker").checked;
+  const frequency = document.getElementById("frequency").value;
+  const lastDate = endDate.value;
+  const frequencyText = frequency === "weekly" ? "Varje vecka" : "Varannan vecka";
 
   // Visar bokningsuppgifterna som text
   bookingSummary.textContent = `
@@ -127,6 +130,13 @@ function showSummary() {
     Rullstol: ${wheelchair ? "Ja" : "Nej"}
     Rollator: ${walker ? "Ja" : "Nej"}
 `;
+
+if (recurring){
+  bookingSummary.textContent +=`
+  Intervall: ${frequencyText}
+  Slutdatum: ${lastDate}
+  `;
+}
 }
 
 // Förhindrar bokning av passerade klockslag
