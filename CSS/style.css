@@ -322,6 +322,12 @@ footer {
     margin: 0.5rem 0;
 }
 
+
+/* Mellanrum ovanför bokningskortets knappar */
+.booking-card .form-buttons {
+    margin-top: 1.5rem;
+}
+
 /* Anpassning för mindre skärmar */
 @media (max-width: 600px) {
     .card-grid {

@@ -162,6 +162,7 @@ if (bookingForm) {
 
     // Samlar bokningsuppgifterna i ett objekt
     const booking = {
+      id: crypto.randomUUID(),
       from: document.getElementById("from").value,
       to: document.getElementById("to").value,
       date: travelDate.value,
@@ -194,6 +195,16 @@ if (bookingForm) {
 // Hämtar och visar användarens bokningar
 if (bookingsList) {
   const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+  // Ger tidigare bokningar ett ID om det saknas
+  bookings.forEach((booking) => {
+    if (!booking.id) {
+      booking.id = crypto.randomUUID();
+    }
+  });
+
+  // Sparar bokningarna med sina ID:n
+  localStorage.setItem("bookings", JSON.stringify(bookings));
 
   if (bookings.length === 0) {
     bookingsList.textContent = "Du har inga bokningar.";
@@ -242,6 +253,48 @@ if (bookingsList) {
       const bookingWalker = document.createElement("p");
       bookingWalker.textContent = `Rollator: ${booking.walker ? "Ja" : "Nej"}`;
       bookingCard.appendChild(bookingWalker);
+
+      // Skapar en behållare för bokningskortets knappar
+      const bookingButtons = document.createElement("div");
+      bookingButtons.className = "form-buttons";
+
+      // Skapar länk för att ändra resan
+      const editButton = document.createElement("a");
+      editButton.textContent = "Ändra resa";
+      editButton.className = "primary-button";
+      editButton.href = `andra-resor.html?id=${booking.id}`;
+
+      // Skapar knapp för att avboka resan
+      const cancelButton = document.createElement("button");
+      cancelButton.textContent = "Avboka resa";
+      cancelButton.className = "secondary-button";
+      cancelButton.type = "button";
+
+      // Avbokar resan efter användarens bekräftelse
+      cancelButton.addEventListener("click", () => {
+        const confirmed = confirm(
+          `Vill du avboka resan från ${booking.from} till ${booking.to} den ${booking.date}?`,
+        );
+
+        if (confirmed) {
+          // Tar bort den valda bokningen från listan
+          const updatedBookings = bookings.filter(
+            (item) => item.id !== booking.id,
+          );
+
+          // Sparar den uppdaterade listan
+          localStorage.setItem("bookings", JSON.stringify(updatedBookings));
+
+          // Laddar om sidan för att visa den uppdaterade listan
+          location.reload();
+        }
+      });
+
+      // Placerar knapparna i bokningskortet
+      bookingButtons.appendChild(editButton);
+      bookingButtons.appendChild(cancelButton);
+      bookingCard.appendChild(bookingButtons);
+
       bookingsList.appendChild(bookingCard);
     });
   }
