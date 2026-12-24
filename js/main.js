@@ -213,7 +213,7 @@ if (bookingForm) {
 
     //Dölja stegindikatorn
     document.querySelector(".booking-steps").hidden = true;
-  }); 
+  });
 }
 // Hämtar och visar användarens bokningar
 if (bookingsList) {
@@ -286,12 +286,21 @@ if (bookingsList) {
       editButton.textContent = "Ändra resa";
       editButton.className = "primary-button";
       editButton.href = `andra-resor.html?id=${booking.id}`;
+      editButton.setAttribute(
+        "aria-label",
+        `Ändra resa den ${booking.date} klockan ${booking.time}`,
+      );
 
       // Skapar knapp för att avboka resan
       const cancelButton = document.createElement("button");
       cancelButton.textContent = "Avboka resa";
       cancelButton.className = "secondary-button";
       cancelButton.type = "button";
+
+      cancelButton.setAttribute(
+        "aria-label",
+        `Avboka resa den ${booking.date} klockan ${booking.time}`,
+      );
 
       // Avbokar resan efter användarens bekräftelse
       cancelButton.addEventListener("click", () => {
