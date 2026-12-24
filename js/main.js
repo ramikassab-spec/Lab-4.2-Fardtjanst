@@ -37,6 +37,14 @@ const bookingsList = document.getElementById("bookings-list");
 // Hämtar bokningens ID från webbadressen
 const urlParams = new URLSearchParams(window.location.search);
 const bookingId = urlParams.get("id");
+const bookingType = urlParams.get("typ");
+
+// Förväljer återkommande resa från startsidan
+if (recurringCheckbox && bookingType === "aterkommande") {
+  recurringCheckbox.checked = true;
+  recurringSettings.hidden = false;
+  endDate.required = true;
+}
 
 // Förhindrar val av tidigare resedatum
 if (travelDate) {
@@ -205,7 +213,7 @@ if (bookingForm) {
 
     //Dölja stegindikatorn
     document.querySelector(".booking-steps").hidden = true;
-  });
+  }); 
 }
 // Hämtar och visar användarens bokningar
 if (bookingsList) {
