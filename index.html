@@ -1,120 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Färdtjänst Helsingborg</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
     <script src="js/main.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <div class="header-container">
-            <a class="logo" href="index.html">
-                <svg class="logo-icon" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor"
-                    stroke-width="2" aria-hidden="true">
-                    <rect x="4" y="3" width="16" height="17" rx="3"/>
-                    <path d="M4 13h16 M8 20v2 M16 20v2"/>
-                    <circle cx="8" cy="16.5" r="0.5"/>
-                    <circle cx="16" cy="16.5" r="0.5"/>
-                </svg>
-                Färdtjänst Helsingborg
-                </a>
+      <div class="header-container">
+        <a class="logo" href="index.html">
+          <svg
+            class="logo-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="4" y="3" width="16" height="17" rx="3" />
+            <path d="M4 13h16 M8 20v2 M16 20v2" />
+            <circle cx="8" cy="16.5" r="0.5" />
+            <circle cx="16" cy="16.5" r="0.5" />
+          </svg>
+          Färdtjänst Helsingborg
+        </a>
 
-            <nav aria-label="Huvudnavigation">
-                <ul>
-                    <li><a href="index.html" aria-current="page">Start</a></li>
-                    <li> <a href="boka-resa.html">Boka resa</a></li>
-                    <li><a href="mina-resor.html">Mina resor</a></li>
-                    <li><a href="information.html">Om färdtjänsten</a></li>
-                    <li><a href="information.html#hjalp">Hjälp</a></li>
-                </ul>
-            </nav>
-
-        </div>
+        <nav aria-label="Huvudnavigation">
+          <ul>
+            <li><a href="index.html" aria-current="page">Start</a></li>
+            <li><a href="boka-resa.html">Boka resa</a></li>
+            <li><a href="mina-resor.html">Mina resor</a></li>
+            <li><a href="information.html">Om färdtjänsten</a></li>
+            <li><a href="information.html#hjalp">Hjälp</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main class="main-container">
-        <h1>Boka och hantera resor</h1>
-        <p>Här kan du boka, ändra och avboka dina färdtjänstresor.</p>
+      <h1>Boka och hantera resor</h1>
+      <p>Här kan du boka, ändra och avboka dina färdtjänstresor.</p>
 
-        <div class="card-grid">
+      <div class="card-grid">
+        <a href="boka-resa.html" class="card primary-card">
+          <svg
+            class="card-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4 M8 3v4 M3 10h18" />
+          </svg>
 
-            <a href="boka-resa.html" class="card primary-card">
-                <svg class="card-icon" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="16" rx="2"/>
-                    <path d="M16 3v4 M8 3v4 M3 10h18"/>
-                </svg>
+          <h2>Boka resa</h2>
+          <p>Boka en ny färdtjänstresa.</p>
+        </a>
 
-                <h2>Boka resa</h2>
-                <p>Boka en ny färdtjänstresa.</p>
-            </a>
+        <a href="mina-resor.html" class="card">
+          <svg
+            class="card-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 8h8 M8 12h8 M8 16h8" />
+          </svg>
 
-            <a href="mina-resor.html" class="card">
-                <svg class="card-icon" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    aria-hidden="true">
-                    <rect x="4" y="3" width="16" height="18" rx="2"/>
-                    <path d="M8 8h8 M8 12h8 M8 16h8"/>
-                </svg>
+          <h2>Mina resor</h2>
+          <p>Visa, ändra och avboka mina resor.</p>
+        </a>
 
-                <h2>Mina resor</h2>
-                <p>Visa, ändra och avboka mina resor.</p>
-            </a>
+        <a href="boka-resa.html?typ=aterkommande" class="card">
+          <svg
+            class="card-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M17 2l4 4-4 4" />
+            <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+            <path d="M7 22l-4-4 4-4" />
+            <path d="M21 13v2a3 3 0 0 1-3 3H3" />
+          </svg>
 
-            <a href="boka-resa.html?typ=aterkommande" class="card">
-                <svg class="card-icon" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    aria-hidden="true">
-                    <path d="M17 2l4 4-4 4"/>
-                    <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
-                    <path d="M7 22l-4-4 4-4"/>
-                    <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
-                </svg>
-                
-                <h2>Återkommande resor</h2>
-                <p>Boka en resa som upprepas.</p>
-            </a>
-            
-            <a href="information.html" class="card">
-                <svg class="card-icon" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 11v6"/>
-                    <circle cx="12" cy="7" r="0.5"/>
-                </svg>
+          <h2>Återkommande resor</h2>
+          <p>Boka en resa som upprepas.</p>
+        </a>
 
-                <h2>Om färdtjänsten</h2>
-                <p>Läs om regler och villkor.</p>
-            </a>
-        </div>
-        <section class="help-box">
-            <h2>Behöver du hjälp?</h2>
-            <p>Kontakta oss om du behöver hjälp med din färdtjänstresa.</p>
-            <a href="information.html#hjalp">Kontakt och hjälp</a>
-        </section>
+        <a href="information.html" class="card">
+          <svg
+            class="card-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 11v6" />
+            <circle cx="12" cy="7" r="0.5" />
+          </svg>
 
+          <h2>Om färdtjänsten</h2>
+          <p>Läs om regler och villkor.</p>
+        </a>
+      </div>
+      <section class="help-box">
+        <h2>Behöver du hjälp?</h2>
+        <p>Kontakta oss om du behöver hjälp med din färdtjänstresa.</p>
+        <a href="information.html#hjalp">Kontakt och hjälp</a>
+      </section>
     </main>
 
     <footer>
-        <div class="footer-container">
-            <p>&copy; 2026 Färdtjänst Helsingborg</p>
-            <a href="information.html#hjalp">Kontakt och hjälp</a>
-            <a href="tillganglighet.html">Tillgänglighetsredogörelse</a>
-        </div>
+      <div class="footer-container">
+        <p>&copy; 2026 Färdtjänst Helsingborg</p>
+        <a href="information.html#hjalp">Kontakt och hjälp</a>
+        <a href="tillganglighet.html">Tillgänglighetsredogörelse</a>
+      </div>
     </footer>
-
-    
-</body>
+  </body>
 </html>
