@@ -296,6 +296,32 @@ footer {
     white-space: pre-line;
 }
 
+
+/* Layout för sparade bokningar */
+#bookings-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* Design för varje bokningskort */
+.booking-card {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+}
+
+/* Rubrik och information i bokningskorten */
+.booking-title {
+    color: #16324f;
+    font-size: 1.25rem;
+    margin: 0 0 1rem;
+}
+
+.booking-card p {
+    margin: 0.5rem 0;
+}
+
 /* Anpassning för mindre skärmar */
 @media (max-width: 600px) {
     .card-grid {

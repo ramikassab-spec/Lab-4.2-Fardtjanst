@@ -198,9 +198,51 @@ if (bookingsList) {
   if (bookings.length === 0) {
     bookingsList.textContent = "Du har inga bokningar.";
   } else {
+    // Sorterar resorna efter datum och avresetid
+    bookings.sort((a, b) => {
+      return new Date(`${a.date}T${a.time}`) - new Date(`${b.date}T${b.time}`);
+    });
     bookings.forEach((booking) => {
-      const bookingCard = document.createElement("article")
-      bookingCard.className = "booking-card"
+      const bookingCard = document.createElement("article");
+      bookingCard.className = "booking-card";
+
+      const bookingTitle = document.createElement("h3");
+      bookingTitle.className = "booking-title";
+
+      bookingTitle.textContent = `${booking.from} till ${booking.to}`;
+
+      bookingCard.appendChild(bookingTitle);
+
+      const bookingDate = document.createElement("p");
+      bookingDate.textContent = `Datum: ${booking.date}`;
+      bookingCard.appendChild(bookingDate);
+
+      const bookingTime = document.createElement("p");
+      bookingTime.textContent = `Avresetid: ${booking.time}`;
+      bookingCard.appendChild(bookingTime);
+
+      const bookingRecurring = document.createElement("p");
+      bookingRecurring.textContent = `Återkommande resa: ${booking.recurring ? "Ja" : "Nej"}`;
+      bookingCard.appendChild(bookingRecurring);
+      if (booking.recurring) {
+        const bookingFrequency = document.createElement("p");
+        bookingFrequency.textContent = `Intervall: ${booking.frequency === "weekly" ? "Varje vecka" : "Varannan vecka"}`;
+        bookingCard.appendChild(bookingFrequency);
+
+        const bookingEndDate = document.createElement("p");
+        bookingEndDate.textContent = `Slutdatum: ${booking.lastDate}`;
+        bookingCard.appendChild(bookingEndDate);
+      }
+
+      // Visar användarens resebehov
+      const bookingWheelchair = document.createElement("p");
+      bookingWheelchair.textContent = `Rullstol: ${booking.wheelchair ? "Ja" : "Nej"}`;
+      bookingCard.appendChild(bookingWheelchair);
+
+      const bookingWalker = document.createElement("p");
+      bookingWalker.textContent = `Rollator: ${booking.walker ? "Ja" : "Nej"}`;
+      bookingCard.appendChild(bookingWalker);
+      bookingsList.appendChild(bookingCard);
     });
   }
 }
