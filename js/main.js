@@ -34,6 +34,10 @@ const travelTime = document.getElementById("time");
 //Hämtar behållaren där användarens bokningar ska visas
 const bookingsList = document.getElementById("bookings-list");
 
+// Hämtar bokningens ID från webbadressen
+const urlParams = new URLSearchParams(window.location.search);
+const bookingId = urlParams.get("id");
+
 // Förhindrar val av tidigare resedatum
 if (travelDate) {
   const today = new Date();
@@ -162,7 +166,7 @@ if (bookingForm) {
 
     // Samlar bokningsuppgifterna i ett objekt
     const booking = {
-      id: crypto.randomUUID(),
+      id: bookingId || crypto.randomUUID(),
       from: document.getElementById("from").value,
       to: document.getElementById("to").value,
       date: travelDate.value,
@@ -178,8 +182,19 @@ if (bookingForm) {
     // Hämtar tidigare bokningar från localStorage
     const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
 
-    // Lägger till den nya bokningen i arrayen
-    bookings.push(booking);
+    // Uppdaterar befintlig bokning eller skapar en ny
+    if (bookingId) {
+      const index = bookings.findIndex((item) => item.id === bookingId);
+
+      if (index === -1) {
+        alert("Bokningen kunde inte hittas.");
+        return;
+      }
+
+      bookings[index] = booking;
+    } else {
+      bookings.push(booking);
+    }
 
     // Sparar samtliga bokningar i localStorage
     localStorage.setItem("bookings", JSON.stringify(bookings));
@@ -297,5 +312,37 @@ if (bookingsList) {
 
       bookingsList.appendChild(bookingCard);
     });
+  }
+}
+
+// Hämtar befintlig bokning vid ändring av resa
+if (bookingForm && bookingId) {
+  const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+  const existingBooking = bookings.find((booking) => booking.id === bookingId);
+
+  if (existingBooking) {
+    // Fyller i resväg, datum och tid
+    document.getElementById("from").value = existingBooking.from;
+    document.getElementById("to").value = existingBooking.to;
+    travelDate.value = existingBooking.date;
+    travelTime.value = existingBooking.time;
+
+    // Fyller i resebehov
+    document.getElementById("wheelchair").checked = existingBooking.wheelchair;
+    document.getElementById("walker").checked = existingBooking.walker;
+
+    // Fyller i återkommande resa
+    recurringCheckbox.checked = existingBooking.recurring;
+    recurringSettings.hidden = !existingBooking.recurring;
+    endDate.required = existingBooking.recurring;
+    endDate.min = existingBooking.date;
+
+    if (existingBooking.recurring) {
+      document.getElementById("frequency").value = existingBooking.frequency;
+      endDate.value = existingBooking.lastDate;
+    }
+
+    updateTimeLimit();
   }
 }
