@@ -156,6 +156,7 @@ if (recurringCheckbox) {
   recurringCheckbox.addEventListener("change", () => {
     recurringSettings.hidden = !recurringCheckbox.checked;
     endDate.required = recurringCheckbox.checked;
+    endDate.disabled = !recurringCheckbox.checked;
   });
 }
 
