@@ -43,6 +43,34 @@ const travelTime = document.getElementById("time");
 //Hämtar behållaren där användarens bokningar ska visas
 const bookingsList = document.getElementById("bookings-list");
 
+//Hämtar element för avbokningsdialogen
+const cancelDialog = document.getElementById("cancel-dialog");
+const cancelMessage = document.getElementById("cancel-message");
+const keepBooking = document.getElementById("keep-booking");
+const confirmCancel = document.getElementById("confirm-cancel");
+
+if (cancelDialog) {
+  // Stänger dialogrutan utan att avboka
+  keepBooking.addEventListener("click", () => {
+    cancelDialog.close();
+  });
+  //Bekräftar avbokningen
+  confirmCancel.addEventListener("click", () => {
+    const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    //Tar bor den valda bokningen
+    const updatedBookings = bookings.filter(
+      (item) => item.id !== cancelDialog.dataset.bookingId,
+    );
+
+    //Sparar den uppdaterade listan
+    localStorage.setItem("bookings", JSON.stringify(updatedBookings));
+
+    //laddar om sidan för att visa uppdaterad lista
+    window.location.reload();
+  });
+}
+
 // Hämtar bokningens ID från webbadressen
 const urlParams = new URLSearchParams(window.location.search);
 const bookingId = urlParams.get("id");
@@ -311,24 +339,11 @@ if (bookingsList) {
         `Avboka resa den ${booking.date} klockan ${booking.time}`,
       );
 
-      // Avbokar resan efter användarens bekräftelse
+      // Öppnar dialogrutan för avbokning
       cancelButton.addEventListener("click", () => {
-        const confirmed = confirm(
-          `Vill du avboka resan från ${booking.from} till ${booking.to} den ${booking.date}?`,
-        );
-
-        if (confirmed) {
-          // Tar bort den valda bokningen från listan
-          const updatedBookings = bookings.filter(
-            (item) => item.id !== booking.id,
-          );
-
-          // Sparar den uppdaterade listan
-          localStorage.setItem("bookings", JSON.stringify(updatedBookings));
-
-          // Laddar om sidan för att visa den uppdaterade listan
-          location.reload();
-        }
+        cancelMessage.textContent = `Från ${booking.from} till ${booking.to} den ${booking.date} klockan ${booking.time}.`;
+        cancelDialog.dataset.bookingId = booking.id;
+        cancelDialog.showModal();
       });
 
       // Placerar knapparna i bokningskortet

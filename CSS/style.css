@@ -342,6 +342,33 @@ footer {
     text-decoration: underline;
 }
 
+/* Dialogruta för avbokning */
+#cancel-dialog {
+    width: 90%;
+    max-width: 30rem;
+    padding: 2rem;
+    margin: auto;
+    border: none;
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    background-color: white;
+    color: #16324f;
+}
+
+/* Mörkar ner bakgrunden */
+#cancel-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+#cancel-dialog h2 {
+    margin-top: 0;
+}
+
+#cancel-dialog p {
+    margin-bottom: 1.5rem;
+    overflow-wrap: anywhere;
+}
+
 /* Anpassning för mindre skärmar */
 @media (max-width: 600px) {
     .card-grid {
