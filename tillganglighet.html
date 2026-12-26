@@ -40,7 +40,7 @@
             <li><a href="mina-resor.html">Mina resor</a></li>
             <li><a href="information.html">Om färdtjänsten</a></li>
             <li>
-              <a href="information.html#hjalp" >Hjälp</a>
+              <a href="information.html#hjalp">Hjälp</a>
             </li>
           </ul>
         </nav>
@@ -87,9 +87,13 @@
       <section class="info-section">
         <h2>Kända tillgänglighetsbrister</h2>
         <p>
-          Webbplatsens tillgänglighet har ännu inte granskats fullständigt.
-          Eventuella brister kommer att dokumenteras och åtgärdas efter
-          genomförda tillgänglighetstester och användarteste
+          Vid användartesterna framkom att tidsväljaren i vissa webbläsare visar
+          tiden i 12-timmarsformat (AM/PM). Visningen påverkas av webbläsarens
+          och enhetens regionala inställningar.
+        </p>
+        <p>
+          Webbplatsen har genomgått flera tillgänglighetstester, men det kan
+          fortfarande finnas brister som inte har upptäckts.
         </p>
       </section>
 
@@ -106,28 +110,38 @@
 
       <section class="info-section">
         <h2>Så har webbplatsen granskats</h2>
+
         <p>
-          Webbplatsens tillgänglighet kommer att granskas med hjälp av
-          automatiska testverktyg, manuella kontroller och användartester.
+          Webbplatsens tillgänglighet har granskats med hjälp av automatiska
+          testverktyg, manuella kontroller och användartester.
         </p>
 
         <ul>
           <li>Google Lighthouse</li>
           <li>WAVE</li>
-          <li>W3C:s valideringsverktyg</li>
+          <li>W3C:s valideringsverktyg för HTML och CSS</li>
           <li>Manuell tangentbordsnavigering</li>
+          <li>Tester på olika skärmstorlekar</li>
           <li>Användartester med tre personer</li>
         </ul>
 
-        <p>Senast uppdaterad: 24 december 2026.</p>
+        <p>
+          Efter användartesterna har datum- och tidsfälten gjorts enklare att
+          använda. Bekräftelsen vid avbokning har också gjorts tydligare genom
+          en centrerad dialogruta med svenska knappar.
+        </p>
+
+        <p>Senast uppdaterad den 26 december 2026.</p>
       </section>
     </main>
 
     <footer>
       <div class="footer-container">
         <p>&copy; 2026 Färdtjänst Helsingborg</p>
-        <a href="information.html#hjalp" aria-current="page" >Kontakt och hjälp</a>
-        <a href="tillganglighet.html">Tillgänglighetsredogörelse</a>
+        <a href="information.html#hjalp">Kontakt och hjälp</a>
+        <a href="tillganglighet.html" aria-current="page">
+          Tillgänglighetsredogörelse
+        </a>
       </div>
     </footer>
   </body>
