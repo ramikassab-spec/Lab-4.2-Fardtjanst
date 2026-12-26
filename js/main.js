@@ -31,6 +31,15 @@ const endDate = document.getElementById("end-date");
 const travelDate = document.getElementById("date");
 const travelTime = document.getElementById("time");
 
+//Öppnar datum- och tidsväljare när användaren klickar på respektive fält
+[travelDate, travelTime, endDate].forEach((input) => {
+  if (input) {
+    input.addEventListener("focus", () => {
+      input.showPicker();
+    });
+  }
+});
+
 //Hämtar behållaren där användarens bokningar ska visas
 const bookingsList = document.getElementById("bookings-list");
 
