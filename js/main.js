@@ -34,8 +34,8 @@ const travelTime = document.getElementById("time");
 //Öppnar datum- och tidsväljare när användaren klickar på respektive fält
 [travelDate, travelTime, endDate].forEach((input) => {
   if (input) {
-    input.addEventListener("focus", () => {
-      input.showPicker();
+    input.addEventListener("click", () => {
+      input.showPicker?.();
     });
   }
 });
